@@ -1,0 +1,57 @@
+name:                my-mandelbrot
+version:             0.1.0.0
+github:              "Chaddai/my-mandelbrot"
+license:             BSD3
+author:              "Chaddaï Fouché"
+maintainer:          "chaddai.fouche@gmail.com"
+copyright:           "Chaddaï Fouché"
+
+extra-source-files:
+- README.md
+- ChangeLog.md
+
+# Metadata used when publishing your package
+# synopsis:            Short description of your package
+# category:            Web
+
+# To avoid duplicated efforts in documentation and dealing with the
+# complications of embedding Haddock markup inside cabal files, it is
+# common to point users to the README.md file.
+description:         Please see the README on GitHub at <https://github.com/Chaddai/my-mandelbrot#readme>
+
+dependencies:
+- base >= 4.7 && < 5
+
+library:
+  source-dirs: src
+
+executables:
+  my-mandelbrot-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    - -O2
+    - -fmax-simplifier-iterations=20
+    - -fsimplifier-phases=3
+    - -fno-liberate-case 
+    - -funfolding-use-threshold1000 
+    - -funfolding-keeness-factor1000 
+    - -optlo-O3
+    dependencies:
+    - my-mandelbrot
+    - gloss-raster
+    - gloss
+
+tests:
+  my-mandelbrot-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - my-mandelbrot
